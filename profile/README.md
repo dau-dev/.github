@@ -81,5 +81,16 @@ and dau-polars will be public soon.
 - **dau-polars**: Polars plan capture, compilation onto tiles, the host and device split, and CPU
   fallback.
 
+### Workload packages
+
+Software for specific kinds of work, each with reference models the hardware is checked against.
+
+- [**dau-timeseries**](https://github.com/dau-dev/dau-timeseries): as-of joins, time bars and
+  rolling windows.
+- [**dau-optimizer**](https://github.com/dau-dev/dau-optimizer): batched small convex solves, with QP
+  problem families, reference solvers and integer models of the fixed-iteration methods a card
+  runs.
+- **dau-ml**: scoring trained models inside a query, starting with tree ensembles.
+
 Public `dau` projects are released under the Apache 2.0 License unless a repository states
 otherwise.
