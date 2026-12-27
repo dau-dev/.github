@@ -19,7 +19,13 @@
   <a href="https://github.com/dau-dev/dau-driver">Driver</a> ·
   <a href="https://github.com/dau-dev/dau-scheduler">Scheduler</a> ·
   <a href="https://github.com/dau-dev/dau-build">Build tools</a> ·
-  <a href="https://github.com/dau-dev/dau-sim">Simulation</a>
+  <a href="https://github.com/dau-dev/dau-sim">Simulation</a> ·
+  <a href="https://github.com/dau-dev/dau-polars">Polars engine</a> ·
+  <a href="https://github.com/dau-dev/dau-boards">Boards</a> ·
+  <a href="https://github.com/dau-dev/dau-timeseries">Time series</a> ·
+  <a href="https://github.com/dau-dev/dau-crypt">Cryptography</a> ·
+  <a href="https://github.com/dau-dev/dau-optimizer">Optimizer</a> ·
+  <a href="https://github.com/dau-dev/dau-ml">Machine learning</a>
 </p>
 
 ---
@@ -68,8 +74,7 @@ packaging, flashing and smoke testing for a design.
 
 ### Platform components
 
-These make up the accelerator itself. dau-core, dau-scheduler and dau-driver are public, and dau
-and dau-polars will be public soon.
+These make up the accelerator itself.
 
 - [**dau-core**](https://github.com/dau-dev/dau-core): the HDL cores and their golden models, the
   tile catalog, capability contracts and stream protocols.
@@ -77,9 +82,14 @@ and dau-polars will be public soon.
   device, and measured profiles for deciding.
 - [**dau-driver**](https://github.com/dau-dev/dau-driver): device discovery, register access, DMA,
   codecs and execution helpers.
+- [**dau-boards**](https://github.com/dau-dev/dau-boards): the board registry. Each board is one
+  Hydra yaml file with its part, pins, memory tiers, PCIe personality and placeable budget. It has
+  three boards today: dpv1 (RHS Research NiteFury II), dpv2 (ALINX AX7325B) and dpv3 (Silicom
+  fb4CGg3). A new board is a new file.
 - **dau**: end-user Python API, and the designs and board definitions the other packages build.
-- **dau-polars**: Polars plan capture, compilation onto tiles, the host and device split, and CPU
-  fallback.
+- [**dau-polars**](https://github.com/dau-dev/dau-polars): the Polars engine. `collect(engine=...)`
+  captures the plan, compiles it onto tiles, splits the work between host and device, and falls back
+  to the CPU.
 
 ### Workload packages
 
@@ -87,10 +97,26 @@ Software for specific kinds of work, each with reference models the hardware is 
 
 - [**dau-timeseries**](https://github.com/dau-dev/dau-timeseries): as-of joins, time bars and
   rolling windows.
+- [**dau-crypt**](https://github.com/dau-dev/dau-crypt): SHA-256, HMAC-SHA256, Keccak-256 and
+  SHA3-256 over columns, as cores and as host-side Polars expressions.
 - [**dau-optimizer**](https://github.com/dau-dev/dau-optimizer): batched small convex solves, with QP
   problem families, reference solvers and integer models of the fixed-iteration methods a card
   runs.
-- **dau-ml**: scoring trained models inside a query, starting with tree ensembles.
+- [**dau-ml**](https://github.com/dau-dev/dau-ml): scoring trained models inside a query: tree
+  ensembles and linear models.
+
+### Documentation and releases
+
+| Package | Documentation | PyPI |
+| --- | --- | --- |
+| dau-core | [dau-dev.github.io/dau-core](https://dau-dev.github.io/dau-core/) | [dau-core](https://pypi.org/project/dau-core/) |
+| dau-build | [dau-dev.github.io/dau-build](https://dau-dev.github.io/dau-build/) | [dau-build](https://pypi.org/project/dau-build/) |
+| dau-driver | [dau-dev.github.io/dau-driver](https://dau-dev.github.io/dau-driver/) | [dau-driver](https://pypi.org/project/dau-driver/) |
+| dau-scheduler | [dau-dev.github.io/dau-scheduler](https://dau-dev.github.io/dau-scheduler/) | [dau-scheduler](https://pypi.org/project/dau-scheduler/) |
+| dau-sim | [dau-dev.github.io/dau-sim](https://dau-dev.github.io/dau-sim/) | [dau-sim](https://pypi.org/project/dau-sim/) |
+| dau-timeseries | [dau-dev.github.io/dau-timeseries](https://dau-dev.github.io/dau-timeseries/) | [dau-timeseries](https://pypi.org/project/dau-timeseries/) |
+| dau-crypt | [dau-dev.github.io/dau-crypt](https://dau-dev.github.io/dau-crypt/) | [dau-crypt](https://pypi.org/project/dau-crypt/) |
+| dau-boards | [dau-dev.github.io/dau-boards](https://dau-dev.github.io/dau-boards/) | |
 
 Public `dau` projects are released under the Apache 2.0 License unless a repository states
 otherwise.
